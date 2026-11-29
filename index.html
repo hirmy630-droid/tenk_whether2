@@ -937,7 +937,7 @@ function numOrNull(s) { const n = parseFloat(s); return Number.isFinite(n) ? n :
 function parseDayCards(html) {
   const result = {};
   const heads = [];
-  const hre = /<h3 class="">(今日の天気|明日の天気)\s*<span>([^<]+)<\/span>\s*<\/h3>/g;
+  const hre = /<h3 class="[^"]*">(今日の天気|明日の天気)\s*<span>([^<]+)<\/span>\s*<\/h3>/g;
   let hm;
   while ((hm = hre.exec(html)) !== null) heads.push({ key: hm[1], label: hm[2], start: hm.index, bodyStart: hre.lastIndex });
   heads.push({ key: null, label: null, start: html.length, bodyStart: html.length });
