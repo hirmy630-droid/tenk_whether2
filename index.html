@@ -989,7 +989,7 @@ function parseHourly(html, nowDate) {
       const wind = u.match(/wind_(\d+)_(\d+)\.png[\s\S]*?<p>(\d+)<span>m\/s<\/span><\/p>/);
       rows.push({
         time: Number(time[1]),
-        wx: wx ? Number(wx[1]) : null,
+        wx: wx ? (Number(wx[1]) === 500 ? 100 : Number(wx[1])) : null, // 1時間表の500はサイト表示が晴れ（wxicon/500.png=晴れ）のため晴れとして扱う
         rainMm: rain ? numOrNull(rain[1]) : null,
         temp: temp ? numOrNull(temp[1]) : null,
         windSpd: wind ? Number(wind[3]) : null,
