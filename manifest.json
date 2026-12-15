@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "明日の服装予報",
-  "short_name": "服装予報",
+  "name": "天気予報",
+  "short_name": "天気予報",
   "lang": "ja",
   "start_url": "./index.html?v=20261023-iphone-checked-02",
   "scope": "./",
