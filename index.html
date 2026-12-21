@@ -732,7 +732,7 @@ const WX_TEXT = {
   314:'雨のち雪',315:'雨のち晴れ（時々くもり）',316:'雨のち晴れ',
   400:'雪',401:'雪時々晴れ',402:'雪時々止む',403:'雪時々雨',404:'雪か雨',405:'雪時々雨',406:'雪で暴風を伴う',407:'暴風雪',
   408:'雪時々暴風雪',409:'雪一時雨',410:'雪のちくもり',411:'雪のち晴れ',412:'雪のち時々晴れ',413:'雪のちくもり',414:'雪のち雨',
-  430:'みぞれ',500:'雨か雪',550:'雨か雷雨',600:'晴れ',650:'小雨',850:'大雨・嵐'
+  430:'みぞれ',500:'雨か雪',550:'猛暑',600:'晴れ',650:'小雨',850:'大雨・嵐'
 };
 function wxText(code) {
   if (WX_TEXT[code]) return WX_TEXT[code];
@@ -746,7 +746,7 @@ function wxEmoji(code) {
   const h = Math.floor(c / 100);
   const single = h === 1 ? (c === 100 ? '☀️' : '🌤️') : h === 2 ? '☁️' : h === 3 ? '☂️' : h === 4 ? '🌨️' : '🌤️';
   // 組み合わせ天気（雨のちくもり・くもりのち雨など）は、2つのアイコンを並べて表示する
-  const wordEmoji = (s) => s.startsWith('晴') ? '☀️' : s.startsWith('くもり') ? '☁️' : (s.startsWith('雨') || s.startsWith('小雨') || s.startsWith('大雨')) ? '☂️' : s.startsWith('みぞれ') ? '☂️🌨️' : (s.startsWith('雪') || s.startsWith('降雪')) ? '🌨️' : null;
+  const wordEmoji = (s) => (s.startsWith('晴') || s.startsWith('猛暑')) ? '☀️' : s.startsWith('くもり') ? '☁️' : (s.startsWith('雨') || s.startsWith('小雨') || s.startsWith('大雨')) ? '☂️' : s.startsWith('みぞれ') ? '☂️🌨️' : (s.startsWith('雪') || s.startsWith('降雪')) ? '🌨️' : null;
   if (text) {
     const parts = text.split(/のち|時々|一時|か/).filter(s => s.length);
     if (parts.length > 1) {
@@ -798,7 +798,7 @@ const WX_ICONS = {
 function wxIcon(code, night) {
   const c = Number(code);
   const text = WX_TEXT[c] || '';
-  const word = (s) => s.startsWith('晴') ? 'sun' : s.startsWith('くもり') ? 'cloud' : (s.startsWith('雨') || s.startsWith('小雨') || s.startsWith('大雨')) ? 'rain' : s.startsWith('みぞれ') ? 'rainSnow' : (s.startsWith('雪') || s.startsWith('降雪')) ? 'snow' : s.startsWith('雷雨') ? 'storm' : s.startsWith('雷') ? 'thunder' : null;
+  const word = (s) => (s.startsWith('晴') || s.startsWith('猛暑')) ? 'sun' : s.startsWith('くもり') ? 'cloud' : (s.startsWith('雨') || s.startsWith('小雨') || s.startsWith('大雨')) ? 'rain' : s.startsWith('みぞれ') ? 'rainSnow' : (s.startsWith('雪') || s.startsWith('降雪')) ? 'snow' : s.startsWith('雷雨') ? 'storm' : s.startsWith('雷') ? 'thunder' : null;
   let e1 = null, e2 = null;
   if (text) {
     const parts = text.split(/のち|時々|一時|か/).filter(s => s.length);
@@ -864,7 +864,7 @@ function feelsLike(temp, windSpd, wx, hour, sun, hum) {
   // ただし晴れ補正は昼間だけ（日の出〜日の入りの間）。夜間は補正なし
   let adj = 0;
   if (Number.isFinite(wx)) {
-    if (wx >= 100 && wx < 200) {
+    if ((wx >= 100 && wx < 200) || wx === 550) {
       adj = 1;
       if (sun && Number.isFinite(hour)) {
         const mins = hour * 60;
